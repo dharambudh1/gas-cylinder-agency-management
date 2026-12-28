@@ -1,0 +1,10 @@
+.DS_Store
+**/build/
+**/.dart_tool/
+**/.flutter-plugins*
+**/.packages
+**/pubspec.lock
+**/.idea/
+**/*.iml
+**/ios/Flutter/.last_build_id
+**/macos/Flutter/ephemeral/
