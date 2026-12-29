@@ -155,7 +155,7 @@ class TransactionFormScreen extends StatelessWidget {
 }
 
 class _DirectTxnForm extends StatefulWidget {
-  const _DirectTxnForm({required this.mode, this.initialPartyId});
+  const _DirectTxnForm({super.key, required this.mode, this.initialPartyId});
 
   final TxnFormMode mode;
   final String? initialPartyId;
