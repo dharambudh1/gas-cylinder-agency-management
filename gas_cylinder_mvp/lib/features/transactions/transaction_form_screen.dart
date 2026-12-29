@@ -14,9 +14,9 @@ import '../auth/auth_cubit.dart';
 enum TxnFormMode { give, take }
 
 /// Direct inline Give / Take entry widget with a 2-tab bar.
-/// Used directly inside both Admin Dashboard and Data Entry Home,
-/// as well as standalone `/transactions/give` and `/transactions/take`.
-class DirectGiveTakeTabs extends StatelessWidget {
+/// Renders the active form directly at its natural height so there are
+/// no fixed heights, clipped widgets, or nested scroll traps on mobile.
+class DirectGiveTakeTabs extends StatefulWidget {
   const DirectGiveTakeTabs({
     super.key,
     this.initialMode = TxnFormMode.give,
@@ -27,59 +27,84 @@ class DirectGiveTakeTabs extends StatelessWidget {
   final String? initialPartyId;
 
   @override
-  Widget build(BuildContext context) {
-    return DefaultTabController(
+  State<DirectGiveTakeTabs> createState() => _DirectGiveTakeTabsState();
+}
+
+class _DirectGiveTakeTabsState extends State<DirectGiveTakeTabs>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  late TxnFormMode _mode;
+
+  @override
+  void initState() {
+    super.initState();
+    _mode = widget.initialMode;
+    _tabController = TabController(
       length: 2,
-      initialIndex: initialMode == TxnFormMode.take ? 1 : 0,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.border),
+      initialIndex: _mode == TxnFormMode.take ? 1 : 0,
+      vsync: this,
+    );
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging) {
+        final next =
+            _tabController.index == 1 ? TxnFormMode.take : TxnFormMode.give;
+        if (next != _mode) {
+          setState(() => _mode = next);
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: TabBar(
+            controller: _tabController,
+            onTap: (index) => setState(
+              () => _mode = index == 1 ? TxnFormMode.take : TxnFormMode.give,
             ),
-            child: TabBar(
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              indicator: BoxDecoration(
-                color: AppColors.primaryLight,
-                borderRadius: BorderRadius.circular(10),
+            indicatorSize: TabBarIndicatorSize.tab,
+            dividerColor: Colors.transparent,
+            indicator: BoxDecoration(
+              color: AppColors.primaryLight,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            labelColor: AppColors.primary,
+            unselectedLabelColor: AppColors.textSecondary,
+            labelStyle: const TextStyle(fontWeight: FontWeight.w700),
+            tabs: const [
+              Tab(
+                icon: Icon(Icons.arrow_upward_rounded, color: AppColors.give),
+                text: 'Give Cylinder',
               ),
-              labelColor: AppColors.primary,
-              unselectedLabelColor: AppColors.textSecondary,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w700),
-              tabs: const [
-                Tab(
-                  icon: Icon(Icons.arrow_upward_rounded, color: AppColors.give),
-                  text: 'Give Cylinder',
-                ),
-                Tab(
-                  icon: Icon(Icons.arrow_downward_rounded, color: AppColors.take),
-                  text: 'Take Empty',
-                ),
-              ],
-            ),
+              Tab(
+                icon: Icon(Icons.arrow_downward_rounded, color: AppColors.take),
+                text: 'Take Empty',
+              ),
+            ],
           ),
-          const SizedBox(height: 14),
-          SizedBox(
-            height: 540,
-            child: TabBarView(
-              children: [
-                _DirectTxnForm(
-                  mode: TxnFormMode.give,
-                  initialPartyId: initialPartyId,
-                ),
-                _DirectTxnForm(
-                  mode: TxnFormMode.take,
-                  initialPartyId: initialPartyId,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 14),
+        _DirectTxnForm(
+          key: ValueKey(_mode),
+          mode: _mode,
+          initialPartyId: widget.initialPartyId,
+        ),
+      ],
     );
   }
 }
@@ -226,10 +251,11 @@ class _DirectTxnFormState extends State<_DirectTxnForm> {
     final estimatedTotal = isGive ? sellPaise * _qty : 0;
 
     return Card(
-      child: SingleChildScrollView(
+      child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
               initialValue: activeParties.any((p) => p.id == _partyId)
@@ -313,8 +339,7 @@ class _DirectTxnFormState extends State<_DirectTxnForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Purchase Price (₹) *',
-                          prefixIcon: Icon(Icons.shopping_cart_outlined),
+                          labelText: 'Purchase (₹) *',
                         ),
                       ),
                     ),
@@ -326,8 +351,7 @@ class _DirectTxnFormState extends State<_DirectTxnForm> {
                           decimal: true,
                         ),
                         decoration: const InputDecoration(
-                          labelText: 'Sell Price (₹) *',
-                          prefixIcon: Icon(Icons.sell_outlined),
+                          labelText: 'Sell (₹) *',
                         ),
                         onChanged: (_) => setState(() {}),
                       ),
