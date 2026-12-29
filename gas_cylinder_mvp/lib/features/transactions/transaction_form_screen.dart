@@ -79,6 +79,7 @@ class _DirectGiveTakeTabsState extends State<DirectGiveTakeTabs>
             ),
             indicatorSize: TabBarIndicatorSize.tab,
             dividerColor: Colors.transparent,
+            overlayColor: WidgetStateProperty.all(Colors.transparent),
             indicator: BoxDecoration(
               color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(10),
