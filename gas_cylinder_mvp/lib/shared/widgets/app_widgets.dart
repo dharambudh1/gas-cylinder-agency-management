@@ -191,8 +191,9 @@ class AppQuantitySelector extends StatelessWidget {
           icon: const Icon(Icons.remove_rounded),
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         ),
+        const SizedBox(width: 10),
         SizedBox(
-          width: 60,
+          width: 64,
           child: TextFormField(
             key: ValueKey('qty-$value'),
             initialValue: value.toString(),
@@ -200,7 +201,7 @@ class AppQuantitySelector extends StatelessWidget {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(
-              contentPadding: EdgeInsets.symmetric(vertical: 10),
+              contentPadding: EdgeInsets.symmetric(vertical: 12),
               isDense: true,
             ),
             onChanged: (text) {
@@ -211,6 +212,7 @@ class AppQuantitySelector extends StatelessWidget {
             },
           ),
         ),
+        const SizedBox(width: 10),
         IconButton.filledTonal(
           onPressed: value < max ? () => onChanged(value + 1) : null,
           icon: const Icon(Icons.add_rounded),
