@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../app/theme/app_colors.dart';
 import '../../core/utils/money_utils.dart';
+import 'app_icon.dart';
 
 class AppMoneyText extends StatelessWidget {
   const AppMoneyText(this.paise, {super.key, this.style});
@@ -161,7 +162,10 @@ class AppNotesField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         alignLabelWithHint: true,
-        prefixIcon: const Icon(Icons.notes_rounded),
+        prefixIcon: const Padding(
+          padding: EdgeInsets.all(12),
+          child: AppIcon(AppIcons.note, size: 20),
+        ),
       ),
     );
   }
@@ -188,7 +192,7 @@ class AppQuantitySelector extends StatelessWidget {
       children: [
         IconButton.filledTonal(
           onPressed: value > min ? () => onChanged(value - 1) : null,
-          icon: const Icon(Icons.remove_rounded),
+          icon: const AppIcon(AppIcons.remove, size: 20),
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         ),
         const SizedBox(width: 10),
@@ -215,7 +219,7 @@ class AppQuantitySelector extends StatelessWidget {
         const SizedBox(width: 10),
         IconButton.filledTonal(
           onPressed: value < max ? () => onChanged(value + 1) : null,
-          icon: const Icon(Icons.add_rounded),
+          icon: const AppIcon(AppIcons.add, size: 20),
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         ),
       ],

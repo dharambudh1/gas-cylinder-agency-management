@@ -4,13 +4,14 @@ import 'package:go_router/go_router.dart';
 import '../../app/di.dart';
 import '../../app/theme/app_colors.dart';
 import '../../core/models/models.dart';
+import '../../shared/widgets/app_icon.dart';
 import '../auth/auth_cubit.dart';
 
 class _NavItem {
   const _NavItem(this.label, this.icon, this.route, {this.adminOnly = false});
 
   final String label;
-  final IconData icon;
+  final List<List<dynamic>> icon;
   final String route;
   final bool adminOnly;
 }
@@ -21,13 +22,13 @@ class AppShell extends StatelessWidget {
   final Widget child;
 
   static const List<_NavItem> _allItems = [
-    _NavItem('Dashboard', Icons.dashboard_rounded, '/dashboard', adminOnly: true),
-    _NavItem('Home', Icons.home_rounded, '/home'),
-    _NavItem('Parties', Icons.groups_rounded, '/parties'),
-    _NavItem('Stock', Icons.propane_tank_rounded, '/stock'),
-    _NavItem('Bills', Icons.receipt_long_rounded, '/bills', adminOnly: true),
-    _NavItem('Reports', Icons.bar_chart_rounded, '/reports'),
-    _NavItem('Settings', Icons.settings_rounded, '/settings', adminOnly: true),
+    _NavItem('Dashboard', AppIcons.dashboard, '/dashboard', adminOnly: true),
+    _NavItem('Home', AppIcons.home, '/home'),
+    _NavItem('Parties', AppIcons.parties, '/parties'),
+    _NavItem('Stock', AppIcons.stock, '/stock'),
+    _NavItem('Bills', AppIcons.bills, '/bills', adminOnly: true),
+    _NavItem('Reports', AppIcons.reports, '/reports'),
+    _NavItem('Settings', AppIcons.settings, '/settings', adminOnly: true),
   ];
 
   @override
@@ -115,7 +116,7 @@ class AppShell extends StatelessWidget {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              leading: Icon(items[i].icon),
+                              leading: AppIcon(items[i].icon),
                               title: Text(
                                 items[i].label,
                                 style: const TextStyle(
@@ -130,7 +131,7 @@ class AppShell extends StatelessWidget {
                     ),
                     const Divider(height: 1),
                     ListTile(
-                      leading: const Icon(Icons.logout_rounded),
+                      leading: const AppIcon(AppIcons.logout),
                       title: const Text('Logout'),
                       subtitle: Text(
                         user?.displayName ?? '',
@@ -164,7 +165,7 @@ class AppShell extends StatelessWidget {
                   .take(7)
                   .map(
                     (i) => NavigationRailDestination(
-                      icon: Icon(i.icon),
+                      icon: AppIcon(i.icon),
                       label: Text(i.label),
                     ),
                   )
@@ -180,7 +181,7 @@ class AppShell extends StatelessWidget {
                         getIt<AuthCubit>().logout();
                         context.go('/login');
                       },
-                      icon: const Icon(Icons.logout_rounded),
+                      icon: const AppIcon(AppIcons.logout),
                     ),
                   ),
                 ),
@@ -222,7 +223,7 @@ class AppShell extends StatelessWidget {
                   children: items
                       .map(
                         (i) => ListTile(
-                          leading: Icon(i.icon),
+                          leading: AppIcon(i.icon),
                           title: Text(i.label),
                           selected: location.startsWith(i.route),
                           onTap: () {
@@ -236,7 +237,7 @@ class AppShell extends StatelessWidget {
               ),
               const Divider(),
               ListTile(
-                leading: const Icon(Icons.logout_rounded),
+                leading: const AppIcon(AppIcons.logout),
                 title: const Text('Logout'),
                 onTap: () {
                   Navigator.of(context).pop();
@@ -255,7 +256,7 @@ class AppShell extends StatelessWidget {
         destinations: bottomItems
             .map(
               (i) => NavigationDestination(
-                icon: Icon(i.icon),
+                icon: AppIcon(i.icon),
                 label: i.label,
               ),
             )
