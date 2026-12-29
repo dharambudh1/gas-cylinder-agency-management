@@ -99,10 +99,25 @@ class _DirectGiveTakeTabsState extends State<DirectGiveTakeTabs>
           ),
         ),
         const SizedBox(height: 14),
-        _DirectTxnForm(
-          key: ValueKey(_mode),
-          mode: _mode,
-          initialPartyId: widget.initialPartyId,
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 220),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.02),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          ),
+          child: _DirectTxnForm(
+            key: ValueKey(_mode),
+            mode: _mode,
+            initialPartyId: widget.initialPartyId,
+          ),
         ),
       ],
     );
