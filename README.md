@@ -2,6 +2,21 @@
 
 A **standalone, responsive Flutter MVP** for daily Gas Cylinder Agency operations — plus the complete production specification (`Flutter Web + Core PHP + MySQL`) and full handoff documentation so the project can stay lightweight today or evolve smoothly into the full production system later.
 
+**Live Demo:** [https://dharambudh1.github.io/gas-cylinder-agency-management/](https://dharambudh1.github.io/gas-cylinder-agency-management/)
+
+---
+
+## Preview
+
+### Role Login
+![Demo Role Login](docs/screenshots/login.png)
+
+### Admin Dashboard (Direct Give / Take)
+![Admin Dashboard](docs/screenshots/admin_dashboard.png)
+
+### Data Entry Person — Daily Counter
+![Data Entry Person Home](docs/screenshots/data_entry_home.png)
+
 ---
 
 ## Key Features (Current MVP)
